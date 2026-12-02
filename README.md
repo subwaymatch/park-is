@@ -26,9 +26,9 @@ part, DashHour's stub tears along its perforation, and Park's letters ease apart
 `translate` and `rotate`, which add to the `transform` the idle loops animate; they are at the end of the Logos
 section of `app/globals.css`, and apply only to a pointer that can hover, without reduced motion.
 
-The Park wordmark is vector: `components/park-mark.tsx` holds each letter's outline and the single line it is drawn
-with, redrawn from the old 200 × 61 PNG. The header uses it inline, in the header's ink, and
-`public/images/park-logo.svg` is the same outline as a file.
+The Park wordmark is vector: `components/park-mark.tsx` holds each letter's outline, taken from the original
+Illustrator file (`logo_yejoopark.ai`), and the single line it is drawn with. The header uses it inline, in the
+header's ink, and `public/images/park-logo.svg` is the same outline as a file.
 
 An `embed` block renders a live component by name from `components/embeds/<slug>.tsx`, optionally full-bleed: Tabbied
 patterns drawn by the `tabbied` package, layeris before/after sliders and blend grids, React 3D Mockups scenes

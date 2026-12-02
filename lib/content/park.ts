@@ -31,14 +31,14 @@ export const park: Project = {
       paragraphs: [
         "The letters are cut from DIN, and each keeps only what is needed to read it. P is a stem and the start of a bowl; A is two legs; R is a bar, a bowl and a leg with nothing to stand against; K is a single bend.",
         "R loses its stem to one straight cut: the outer edge of its leg, run on up through the end of the top bar.",
-        "The lines look even, but they are not quite. As in DIN, the horizontals are a little lighter than the stems, and a bowl is straight runs joined by round corners, not a circle.",
+        "The lines look even, but they are not quite. The horizontals are a fifth lighter than the stems, and the bowls are not circles: they are drawn flat at the sides and tight at the corners.",
       ],
     },
     {
       type: "embed",
       name: "construction",
       caption:
-        "The construction: both edges of every straight stroke, run out past the letters, a cross where each bowl is struck from, and the one cut that takes R’s stem. The mark is a little over three times as wide as it is tall.",
+        "The construction: both edges of every straight stroke, run out past the letters, and the one cut that takes R’s stem. The mark is a little over three times as wide as it is tall.",
     },
     {
       type: "text",

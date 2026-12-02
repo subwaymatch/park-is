@@ -13,7 +13,7 @@ import { Light, Stage } from "./park-stage";
 import styles from "./park.module.css";
 
 // Park's page has no site to record. Its figures are drawn here from the wordmark's outlines
-// (components/park-mark.tsx), except the two galleries of generated pictures near the end. Coordinates inside a mark are the wordmark's own, 200 × 61.
+// (components/park-mark.tsx), except the two galleries of generated pictures near the end. Coordinates inside a mark are the wordmark's own, 201.38 × 61.
 
 const vars = (v: Record<string, string | number>) => v as CSSProperties;
 const n = (v: number) => +v.toFixed(2);
@@ -88,7 +88,7 @@ export function Hero() {
 }
 
 /** The middle of each letter, for its number underneath. */
-const CENTRES: Record<ParkLetter, number> = { P: 20.25, A: 78.49, R: 131.6, K: 186.6 };
+const CENTRES: Record<ParkLetter, number> = { P: 20.27, A: 79.03, R: 132.55, K: 187.94 };
 
 /**
  * Four letters, four lines: each letter is traced by its single line in turn, over and over, and the strokes the
@@ -97,7 +97,7 @@ const CENTRES: Record<ParkLetter, number> = { P: 20.25, A: 78.49, R: 131.6, K: 1
 export function Strokes() {
   return (
     <Stage className={styles.strokes}>
-      <svg viewBox="-34 -22 268 112" role="img" aria-label="The four letters of Park, each traced by a single line">
+      <svg viewBox="-34 -22 269.38 112" role="img" aria-label="The four letters of Park, each traced by a single line">
         <defs>
           {PARK_LETTERS.map((l) => (
             <clipPath key={l} id={`park-strokes-${l}`}>
@@ -138,62 +138,54 @@ function through([ax, ay]: Point, [bx, by]: Point, y0: number, y1: number) {
 
 // The construction shows the two edges of every straight stroke, never its middle.
 
-/** The levels: the cap line, the underside of the two top bars, the top and underside of R's lower bar, the baseline. */
-const LEVELS = [0, 4.19, 28.69, 32.87, 61];
+/** The levels: the cap line, the underside of P's top bar, the top of R's lower bar and the foot of its bowl, the baseline. */
+const LEVELS = [0, 3.77, 28.62, 32.69, 61];
 
-/** The upright edges: P's stem and the straight tail of its bowl, and the short straight on the side of R's bowl. */
-const UPRIGHTS: Partial<Record<ParkLetter, number[]>> = { P: [0.16, 4.57, 35.74, 40.23], R: [145, 149.37] };
+/** The upright edges: P's stem and the straight tail of its bowl. R's bowl is curved all the way round, so it has none. */
+const UPRIGHTS: Partial<Record<ParkLetter, number[]>> = { P: [0, 4.68, 35.85, 40.53] };
 
 /** R's one straight cut: the outer edge of its leg, which runs on up through the left end of the top bar. */
 const CUT: Edge = [
-  [113.39, 0],
-  [144.58, 61],
+  [114.06, 0],
+  [145.53, 61],
 ];
 
 /** The slanted edges: A's legs outside and in, R's cut and the inner edge of its leg, K's arms outside and in. */
 const SLANTS: Partial<Record<ParkLetter, Edge[]>> = {
   A: [
-    [[54.09, 61], [76.38, 0]],
-    [[59.09, 61], [78.49, 6.26]],
-    [[78.49, 6.26], [97.88, 61]],
-    [[80.6, 0], [102.88, 61]],
+    [[54.38, 61], [76.89, 0]],
+    [[59.48, 61], [79.03, 6.32]],
+    [[79.03, 6.32], [98.58, 61]],
+    [[81.17, 0], [103.68, 61]],
   ],
-  R: [CUT, [[135.56, 32.87], [149.88, 61]]],
+  R: [CUT, [[136.47, 32.69], [151.03, 61]]],
   K: [
-    [[194.46, 0], [173.25, 30.73]],
-    [[200, 0], [179.01, 30.73]],
-    [[179.01, 30.73], [200, 61]],
-    [[173.25, 30.73], [194.41, 61]],
+    [[195.67, 0], [174.49, 30.65]],
+    [[201.38, 0], [180.47, 30.65]],
+    [[180.47, 30.65], [201.38, 61]],
+    [[174.49, 30.65], [195.67, 61]],
   ],
 };
 
-/** Where each bowl's curve is struck from, marked with a small cross. */
-const BOWL_CENTRES: Partial<Record<ParkLetter, Point>> = { P: [24.66, 14.5], R: [133.51, 16.45] };
-
-/**
- * A letter's construction lines: its upright and slanted edges run from the height `top` to `bottom`, and a cross at
- * the centre of its bowl.
- */
+/** A letter's construction lines: its upright and slanted edges, run from the height `top` to `bottom`. */
 function edgeLines(letter: ParkLetter, top: number, bottom: number) {
-  const centre = BOWL_CENTRES[letter];
   return [
     ...(UPRIGHTS[letter] ?? []).map((x) => `M${x} ${top}V${bottom}`),
     ...(SLANTS[letter] ?? []).map(([a, b]) => through(a, b, top, bottom)),
-    ...(centre ? [`M${n(centre[0] - 1.8)} ${centre[1]}h3.6M${centre[0]} ${n(centre[1] - 1.8)}v3.6`] : []),
   ];
 }
 
 /** Every construction line on the sheet: the levels across it, then each letter's edges, left to right. */
-const GUIDES = [...LEVELS.map((y) => `M-34 ${y}H234`), ...PARK_LETTERS.flatMap((l) => edgeLines(l, -30, 91))];
+const GUIDES = [...LEVELS.map((y) => `M-34 ${y}H235.38`), ...PARK_LETTERS.flatMap((l) => edgeLines(l, -30, 91))];
 
 /**
- * The construction: the mark in ink, with both edges of every straight stroke run out to the edges of the sheet, a
- * cross where each bowl is struck from, and its three angles.
+ * The construction: the mark in ink, with both edges of every straight stroke run out to the edges of the sheet, and
+ * its three angles.
  */
 export function Construction() {
   return (
     <Stage className={styles.construction}>
-      <svg viewBox="-34 -30 268 121" role="img" aria-label="The Park wordmark with its construction lines">
+      <svg viewBox="-34 -30 269.38 121" role="img" aria-label="The Park wordmark with its construction lines">
         <g className={styles.guides}>
           {GUIDES.map((d, i) => (
             <path key={d} d={d} pathLength={1} style={vars({ "--i": i })} />
@@ -202,18 +194,18 @@ export function Construction() {
         <path className={styles.ink} d={PARK_OUTLINE} />
         <g className={styles.angles}>
           {/* Between A's legs, between the baseline and R's cut, and between K's arms. */}
-          <path d="M75.49 14.74A9 9 0 0 0 81.49 14.74" />
-          <path d="M139.08 61A5.5 5.5 0 0 1 142.07 56.1" />
-          <path d="M181.84 26.6A5 5 0 0 1 181.86 34.84" />
+          <path d="M75.66 15.73A10 10 0 0 0 82.4 15.73" />
+          <path d="M140.93 61A4.6 4.6 0 0 1 143.42 56.91" />
+          <path d="M182.84 27.18A4.2 4.2 0 0 1 182.85 34.11" />
         </g>
         <g className={styles.labels}>
-          <text x="78.49" y="27" textAnchor="middle">
-            40°
+          <text x="79.03" y="27.32" textAnchor="middle">
+            39°
           </text>
-          <text x="137.4" y="59" textAnchor="end">
+          <text x="139.33" y="59" textAnchor="end">
             63°
           </text>
-          <text x="185.6" y="31.9">
+          <text x="186.07" y="31.85">
             111°
           </text>
           <text x="-32" y="-1.6">
@@ -222,8 +214,8 @@ export function Construction() {
           <text x="-32" y="59.4">
             base
           </text>
-          <text x="232" y="66.4" textAnchor="end">
-            1 : 3.28
+          <text x="233.38" y="66.4" textAnchor="end">
+            1 : 3.30
           </text>
         </g>
       </svg>
@@ -232,7 +224,7 @@ export function Construction() {
 }
 
 /** Each letter's left and right edge in the wordmark. */
-const EDGES: Record<ParkLetter, [number, number]> = { P: [0.16, 40.23], A: [54.09, 102.88], R: [113.39, 149.88], K: [173.25, 200] };
+const EDGES: Record<ParkLetter, [number, number]> = { P: [0, 40.53], A: [54.38, 103.68], R: [114.06, 151.03], K: [174.49, 201.38] };
 
 /** A transform that stands a letter `height` tall on the line y = `base`, centred on x = `cx`. */
 function stand(letter: ParkLetter, cx: number, base: number, height: number) {
