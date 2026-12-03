@@ -392,8 +392,9 @@ iframe.media-fill {
 }
 
 /* The dots are a layer of their own under the logo, so they can fade out
-   towards the tile's top-left corner, leaving it white. They are laid out from
-   the tile's centre, so its edges cut them evenly. */
+   towards the tile's top-left and bottom-right corners, leaving them white:
+   two corner fades, each the mask of the other. The dots are laid out from the
+   tile's centre, so its edges cut them evenly. */
 .project-card .logo-stage {
   aspect-ratio: 3 / 2;
   background: var(--bg);
@@ -404,8 +405,15 @@ iframe.media-fill {
   position: absolute;
   inset: 0;
   background: radial-gradient(circle, rgb(27 27 25 / 0.075) 0.85px, transparent 1.35px) center / 14px 14px;
-  -webkit-mask-image: radial-gradient(ellipse 115% 115% at 0 0, transparent 20%, #000 75%);
-  mask-image: radial-gradient(ellipse 115% 115% at 0 0, transparent 20%, #000 75%);
+  --fade: transparent 8%, #000 48%;
+  -webkit-mask-image:
+    radial-gradient(ellipse 115% 115% at 0 0, var(--fade)),
+    radial-gradient(ellipse 115% 115% at 100% 100%, var(--fade));
+  -webkit-mask-composite: source-in;
+  mask-image:
+    radial-gradient(ellipse 115% 115% at 0 0, var(--fade)),
+    radial-gradient(ellipse 115% 115% at 100% 100%, var(--fade));
+  mask-composite: intersect;
   pointer-events: none;
 }
 
