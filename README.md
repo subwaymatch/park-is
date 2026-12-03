@@ -18,7 +18,7 @@ Each project's page is written in `lib/content/<slug>.ts`: a summary, a few fact
 figures, an animated logo for some, and live embeds). The types are in `lib/projects.ts`. Styles are in
 `app/globals.css`, and the logos in `components/project-logo.tsx`. The home page is a grid of those logos, two to a
 row on tablets and desktops and one on phones; every project needs one there, even if its page doesn't show it. Each
-sits on a tile of fine dots on the page's white.
+sits on a tile of faint dots on the page's white, fading out towards its top-left corner.
 
 On hover (or keyboard focus) each logo on the home page makes a small move of its own: Tabbied's halves swing open,
 Dataslope tips into a rising slope, the React 3D Mockups stack comes apart, layeris fans out, the Samsung DRS sheets
