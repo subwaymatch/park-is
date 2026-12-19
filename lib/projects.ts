@@ -80,6 +80,11 @@ export type Project = {
    * with no site to record.
    */
   heroEmbed?: string;
+  /**
+   * Left off the home page. Its page is still built at /<slug>, for anyone with the link, and asks search engines not
+   * to index it.
+   */
+  hidden?: boolean;
   /** A wide figure's file whose .jpg is the Open Graph image. */
   ogImage: string;
   /** Tone of the hero loop's top band, where the header sits: "dark" gets white ink. */

@@ -588,3 +588,80 @@
     display: none;
   }
 }
+
+/* ---- The 2019 award certificate (layeris-certificate.tsx) ----
+   On the page's four-column grid: the cleaned-up certificate in the middle
+   two columns, and the original photo small in the last, at the foot, with a
+   note under it. On phones the certificate runs the full width and the photo
+   sits under it, beside its note. */
+
+.certificate {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  align-items: end;
+}
+
+.certificateMain {
+  grid-column: 2 / span 2;
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 2px;
+}
+
+.certificateOriginal {
+  grid-column: 4;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+}
+
+.certificateOriginal a {
+  display: block;
+  width: min(100%, 120px);
+}
+
+.certificateOriginal img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 2px;
+  outline: 1px solid rgb(27 27 25 / 0.07);
+  outline-offset: -1px;
+}
+
+.certificateOriginal a:hover img {
+  opacity: 0.85;
+}
+
+.certificateOriginal figcaption {
+  color: var(--ink-3);
+  font-size: 12px;
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
+@media (max-width: 640px) {
+  .certificate {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .certificateMain {
+    grid-column: 1;
+  }
+
+  .certificateOriginal {
+    grid-column: 1;
+    flex-direction: row;
+    align-items: flex-end;
+    gap: 12px;
+  }
+
+  .certificateOriginal a {
+    flex: none;
+    width: 88px;
+  }
+}

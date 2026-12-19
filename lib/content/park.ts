@@ -17,6 +17,7 @@ export const park: Project = {
       { file: "behance-ribbon.svg", width: 62, height: 86 },
     ],
   ],
+  hidden: true,
   heroEmbed: "hero",
   sections: [
     {

@@ -1,7 +1,7 @@
 # park.is
 
-Ye Joo Park's portfolio: seven projects, most with a looping hero clip, a walkthrough video and screenshots, plus an
-About page. Built from the Claude Design file `Portfolio.dc.html`.
+Ye Joo Park's portfolio: seven projects (six on the home page), most with a looping hero clip, a walkthrough video and
+screenshots, plus an About page. Built from the Claude Design file `Portfolio.dc.html`.
 
 It's a [vinext](https://github.com/cloudflare/vinext) app (the Next.js App Router API on Vite) deployed to Cloudflare
 Workers. Every page is prerendered at build time and served from Workers Static Assets.
@@ -19,7 +19,8 @@ figures, an animated logo for some, and live embeds). The types are in `lib/proj
 `app/globals.css`, and the logos in `components/project-logo.tsx`. The home page is a grid of those logos, two to a
 row on tablets and desktops and one on phones; every project needs one there, even if its page doesn't show it. Each
 sits on a tile of faint dots on the page's white, fading out towards its top-left and bottom-right
-corners.
+corners. A project marked `hidden` in its content file is left off the home page; its page is still built,
+for anyone with the link, and asks search engines not to index it. Personal Branding (`/park`) is hidden.
 
 On hover (or keyboard focus) each logo on the home page makes a small move of its own: Tabbied's halves swing open,
 Dataslope tips into a rising slope, the React 3D Mockups stack comes apart, layeris fans out, the Samsung DRS sheets

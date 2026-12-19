@@ -24,6 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: p.name,
     description: p.tagline,
+    ...(p.hidden ? { robots: { index: false, follow: false } } : {}),
     // A page's openGraph replaces the layout's, so repeat the site-wide fields.
     openGraph: { siteName: "Ye Joo Park", type: "website", locale: "en_US", title: p.name, description: p.tagline, images: [image] },
     twitter: { card: "summary_large_image", images: [image.url] },
