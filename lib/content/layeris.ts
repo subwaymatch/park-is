@@ -315,6 +315,11 @@ export const layeris: Project = {
       ],
     },
     {
+      type: "embed",
+      name: "certificate",
+      caption: "The certificate: Gold Prize in the general division, from the President of NIPA, 4 December 2019.",
+    },
+    {
       type: "full",
       figure: {
         file: "2019/video",

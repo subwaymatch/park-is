@@ -1,3 +1,4 @@
+import { Certificate } from "./layeris-certificate";
 import { Compare, Pipeline, Preset } from "./layeris-live";
 import { Band, BlendGrid, Opacity, PortraitPairs, Triptych } from "./layeris-static";
 import { StillsCarousel } from "./layeris-stills";
@@ -20,4 +21,5 @@ export const embeds: Record<string, () => React.ReactNode> = {
   preset: () => <Preset />,
   portraits: () => <PortraitPairs />,
   "stills-2019": () => <StillsCarousel />,
+  certificate: () => <Certificate />,
 };
