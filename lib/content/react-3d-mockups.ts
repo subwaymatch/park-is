@@ -106,6 +106,23 @@ export const react3dMockups: Project = {
       ],
     },
     {
+      type: "pair",
+      figures: [
+        {
+          file: "studio-explorer",
+          kind: "loop",
+          shape: "wide",
+          caption: "Studio Display: a new screen, with a film being cut on a moving timeline.",
+        },
+        {
+          file: "tv-explorer",
+          kind: "loop",
+          shape: "wide",
+          caption: "TV: the finished film, full screen and subtitled, on the same clock.",
+        },
+      ],
+    },
+    {
       type: "text",
       label: "New in 0.3",
       paragraphs: [
