@@ -2,6 +2,16 @@
 
 `README.md` describes the pages, the media folders and the commands.
 
+## Preview URL
+
+After pushing to a pull request, always give the user the preview URL once it is available, with a link straight to
+each page that changed.
+
+- Workers Builds deploys every push to a branch. `.github/workflows/preview-comment.yml` then writes the URL in the
+  pull request's "Preview" comment, as `https://<preview name>.park.is`. Take it from there, don't guess it.
+- It is available when that comment shows the pushed commit and "Deployed". If the build is still running, say so and
+  give the URL when it's ready. If it failed, say that too: the URL still serves the last successful deployment.
+
 ## Image generation
 
 Generate images with OpenAI's GPT Image 2.6, with these settings on every request:
