@@ -5,8 +5,9 @@ import { embeds as park } from "./park";
 import { embeds as react3dMockups } from "./react-3d-mockups";
 import { embeds as samsungDrs } from "./samsung-drs";
 import { embeds as tabbied } from "./tabbied";
+import { embeds as typegrid } from "./typegrid";
 
-/** Each project's live components, by the name a content file uses in an `embed` block. */
+/** Each project's live components, by the name a content file uses in an `embed` or `page` block. */
 const registry: Record<string, Record<string, () => React.ReactNode>> = {
   tabbied,
   dataslope,
@@ -14,6 +15,7 @@ const registry: Record<string, Record<string, () => React.ReactNode>> = {
   "react-3d-mockups": react3dMockups,
   "samsung-drs": samsungDrs,
   dashhour,
+  typegrid,
   park,
 };
 

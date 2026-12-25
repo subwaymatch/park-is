@@ -94,7 +94,7 @@ export function DeskScene() {
           position={narrow ? [1.5, -2.2, 2.2] : [3.9, -0.35, 1.3]}
           rotation={[0, -0.35, 0]}
           scale={0.62}
-          statusBar
+          statusBar={{ color: "#1b1b19" }}
         >
           <ShopPhone active={active} />
         </IPhone>

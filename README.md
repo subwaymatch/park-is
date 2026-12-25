@@ -1,7 +1,7 @@
 # park.is
 
-Ye Joo Park's portfolio: seven projects (six on the home page), most with a looping hero clip, a walkthrough video and
-screenshots, plus an About page. Built from the Claude Design file `Portfolio.dc.html`.
+Ye Joo Park's portfolio: eight projects (seven on the home page), most with a looping hero clip, a walkthrough video
+and screenshots, plus an About page. Built from the Claude Design file `Portfolio.dc.html`.
 
 It's a [vinext](https://github.com/cloudflare/vinext) app (the Next.js App Router API on Vite) deployed to Cloudflare
 Workers. Every page is prerendered at build time and served from Workers Static Assets.
@@ -24,7 +24,8 @@ for anyone with the link, and asks search engines not to index it. Personal Bran
 
 On hover (or keyboard focus) each logo on the home page makes a small move of its own: Tabbied's halves swing open,
 Dataslope tips into a rising slope, the React 3D Mockups stack comes apart, layeris fans out, the Samsung DRS sheets
-part, DashHour's stub tears along its perforation, and Park's letters ease apart. These are transitions on
+part, DashHour's stub tears along its perforation, Typegrid's halves slide past each other, and Park's letters ease
+apart. These are transitions on
 `translate` and `rotate`, which add to the `transform` the idle loops animate; they are at the end of the Logos
 section of `app/globals.css`, and apply only to a pointer that can hover, without reduced motion.
 
@@ -41,6 +42,12 @@ rendered by `react-3d-mockups`, DashHour's generated sketches, illustrations and
 are CSS modules beside them, imported by a module that exports the
 components using them: the build links a page's CSS only through exported components. The 3D scenes load three.js
 lazily, only on that page and only as a scene nears the viewport.
+
+A `page` block is an embed too, for a whole page that lays itself out. Typegrid's is the one: its own page, copied
+without its masthead from the Typegrid prototype. `components/embeds/typegrid/page.html` is the markup, the
+stylesheets beside it are nested inside `.typegrid` so they reach nothing else, and `mount.ts` loads the scripts that
+draw the canvases and stops them when the visitor leaves the page. The twelve columns line up with this site's
+column: `grid.css` hangs half a gutter out of each side.
 
 ## Media
 
@@ -64,11 +71,15 @@ the mark on stationery, screens and a sign, and `abstract/`, the mark on abstrac
 transparent backgrounds. In every one the wordmark is the vector, set in afterwards: the model's own drawing of it
 was painted out and the outline placed over it, smaller, at the same angle.
 
+Typegrid's folder also holds `og.jpg`, the Open Graph image; `behance-ribbon.svg`, the blue Best of Behance ribbon for
+its Featured fact, drawn like Park's; the pictures on its page, in `2013/`, `seoul/`, `switzerland/` and `trains/`;
+and `typegrid.css`, the grid itself, which the page offers as a download. Its hero was recorded from its own page.
+
 The videos are H.264 with no audio track, recorded from the live sites with Playwright, except two that have sound:
 layeris's `intro.mp4`, the video from its docs site, and React 3D Mockups' `film.mp4`, the library's own film. The
-`surface-*.jpg` stills of React 3D Mockups are close-ups of its models, rendered with the package itself. Loops play
-only while on screen, and not at all when the visitor prefers reduced motion. Their posters load as they near the
-viewport, since a project page holds many of them.
+`surface-*.jpg` and `finish-*.jpg` stills of React 3D Mockups are close-ups of its models, rendered with the package
+itself. Loops play only while on screen, and not at all when the visitor prefers reduced motion. Their posters load as
+they near the viewport, since a project page holds many of them.
 
 A figure of kind `youtube` plays a YouTube video by its ID (`components/youtube.tsx`). The page shows the poster from
 the media folder and a play button, and loads YouTube's player, from youtube-nocookie.com, only once it's clicked.

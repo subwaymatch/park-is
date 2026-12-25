@@ -15,7 +15,7 @@ export const react3dMockups: Project = {
   ],
   facts: [
     ["Stack", "TypeScript, React 19, three.js, react-three-fiber, three-bvh-csg"],
-    ["Package", "react-3d-mockups 0.3.0 on npm"],
+    ["Package", "react-3d-mockups 0.4.0 on npm"],
     ["License", "MIT"],
   ],
   sections: [
@@ -80,6 +80,47 @@ export const react3dMockups: Project = {
       name: "shelf",
       bleed: true,
       caption: "Live: a book, a tea carton, a poster and a card, each wearing generated art.",
+    },
+    {
+      type: "text",
+      label: "New in 0.4",
+      paragraphs: [
+        "In version 0.4.0 the studio’s light reaches the live surfaces too. Displays reflect its softboxes along with the glass around them, and printed faces are shaded by the way they face. Each model has the finish of the real thing, from glass to matte, and the surfaceFinish prop changes it or turns it off.",
+      ],
+    },
+    {
+      type: "pair",
+      figures: [
+        {
+          file: "finish-none",
+          kind: "still",
+          shape: "tall",
+          caption: "Finishes off: every face of the box is equally bright, and the screen is flat.",
+        },
+        {
+          file: "finish-default",
+          kind: "still",
+          shape: "tall",
+          caption: "The defaults: a satin box with shaded faces, and a phone whose glass reflects.",
+        },
+      ],
+    },
+    {
+      type: "pair",
+      figures: [
+        {
+          file: "studio-explorer",
+          kind: "loop",
+          shape: "wide",
+          caption: "Studio Display: a new screen, with a film being cut on a moving timeline.",
+        },
+        {
+          file: "tv-explorer",
+          kind: "loop",
+          shape: "wide",
+          caption: "TV: the finished film, full screen and subtitled, on the same clock.",
+        },
+      ],
     },
     {
       type: "text",

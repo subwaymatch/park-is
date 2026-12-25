@@ -25,3 +25,9 @@ declare module "virtual:media-sizes" {
   const sizes: Record<string, number>;
   export default sizes;
 }
+
+/** A file's text, inlined by Vite. */
+declare module "*?raw" {
+  const text: string;
+  export default text;
+}
