@@ -1,7 +1,7 @@
 // The Swiss plates, made out of what is in the photographs. Like the others, each one looks
 // for its own element, and can be taken off the page by deleting its section from page.html.
 
-import { canvas, find, INK, onceClose, PAPER, type Paint, type Point, RED, type Stage, whileNear } from "./stage";
+import { canvas, find, gutter, INK, onceClose, PAPER, type Paint, type Point, RED, type Stage, whileNear } from "./stage";
 
 /** Where a track is and which way it runs there: x, y and a direction one long. */
 type Place = [x: number, y: number, dx: number, dy: number];
@@ -12,7 +12,7 @@ type Plan = {
   width: number;
   height: number;
   scale: number;
-  /** Each hour on the page, and how far it is from the left. */
+  /** Each hour, and how far it is from the left. */
   stops: Point[];
   wide: number;
   ties: number;
@@ -112,11 +112,11 @@ export function swiss(stage: Stage) {
     }
   }
 
-  // Timetable: an hour is one column of the page, and a railroad track is a little narrower. The trains between two
-  // cities leave at the same minutes of every hour, so their tracks make a lattice.
+  // Timetable: an hour is one column of the page, or two on a phone, and a railroad track is a little narrower. The
+  // first two columns are for the names of the stations. The trains between two cities leave at the same minutes of
+  // every hour, so their tracks make a lattice.
   // A run of 58 minutes is drawn as a whole hour, so that every track starts and ends on a column.
   {
-    const hours = [...stage.root.querySelectorAll<HTMLElement>(".timetable__hours span")];
     // The places on a track are this far apart.
     const FINE = 4;
     const TIES = 0.8;
@@ -185,13 +185,16 @@ export function swiss(stage: Stage) {
     };
 
     const prepare = (width: number, height: number, scale: number): Plan => {
-      const stops = hours
-        .filter((stop) => stop.offsetParent)
-        .map((stop): Point => [Number(stop.textContent), stop.offsetLeft]);
-      const hour = stops[1][1] - stops[0][1];
+      const phone = !window.matchMedia("(min-width: 768px)").matches;
+      const space = gutter(stage);
+      const column = (width + space) / 12;
+      const wide = (phone ? 2 : 1) * column - space;
       // The ties are 0.8 of what everything else is measured in.
-      const ties = hours[1].getBoundingClientRect().width;
-      const wide = ties / TIES;
+      const ties = wide * TIES;
+      // From 7 to 16 o'clock, or from 8 to 12 on a phone. The last hour ends with the last column.
+      const [first, count] = phone ? [8, 5] : [7, 10];
+      const hour = (width - 2 * column - ties) / (count - 1);
+      const stops = Array.from({ length: count }, (_, n): Point => [first + n, 2 * column + n * hour]);
       const plan = { width, height, scale, stops, wide, ties, places: lay(hour, height, FINE) };
       return { ...plan, track: picture(hour + wide * 2, height, scale, (context) => drawTrack(context, plan)) };
     };
