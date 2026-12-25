@@ -54,7 +54,7 @@ export function ShopPhone({ active }: { active: number }) {
       </div>
       <div className={styles.phoneName}>{p.name}</div>
       <div className={styles.phoneMeta}>
-        {p.price} · {p.eta.toLowerCase()}
+        {p.price} · {p.eta.replace("Arrives", "arrives")}
       </div>
       <div className={styles.phoneButton}>Add to bag</div>
     </div>

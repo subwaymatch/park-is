@@ -153,7 +153,9 @@
   font-family: var(--font-inter), Inter, system-ui, sans-serif;
 }
 .phoneHero {
+  min-height: 0;
   display: grid;
+  grid-template-rows: minmax(0, 1fr);
   place-items: center;
   padding-top: var(--mockup-safe-area-top, 0px);
   transition: background-color 0.6s;
