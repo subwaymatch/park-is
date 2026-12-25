@@ -71,9 +71,9 @@ the mark on stationery, screens and a sign, and `abstract/`, the mark on abstrac
 transparent backgrounds. In every one the wordmark is the vector, set in afterwards: the model's own drawing of it
 was painted out and the outline placed over it, smaller, at the same angle.
 
-Typegrid's folder also holds `og.jpg`, the Open Graph image; the pictures on its page, in `2013/`,
-`seoul/`, `switzerland/` and `trains/`; and `typegrid.css`, the grid itself, which the page offers as a download. Its
-hero was recorded from its own page.
+Typegrid's folder also holds `og.jpg`, the Open Graph image; `behance-ribbon.svg`, the blue Best of Behance ribbon for
+its Featured fact, drawn like Park's; the pictures on its page, in `2013/`, `seoul/`, `switzerland/` and `trains/`;
+and `typegrid.css`, the grid itself, which the page offers as a download. Its hero was recorded from its own page.
 
 The videos are H.264 with no audio track, recorded from the live sites with Playwright, except two that have sound:
 layeris's `intro.mp4`, the video from its docs site, and React 3D Mockups' `film.mp4`, the library's own film. The
