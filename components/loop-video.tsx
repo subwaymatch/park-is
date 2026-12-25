@@ -3,11 +3,11 @@
 import { useEffect, useRef } from "react";
 
 /**
- * A muted, looping clip that plays only while at least half of it is on
- * screen, and not at all for people who ask for reduced motion (they see the
- * poster). A long page holds many of these, so unless `eager`, a clip's poster
- * and source are attached only as it nears the viewport, and the source is
- * detached again once it is far away, which frees its decoder and buffered
+ * A muted, looping clip that plays only while at least half of its frame is
+ * on screen, and not at all for people who ask for reduced motion (they see
+ * the poster). A long page holds many of these, so unless `eager`, a clip's
+ * poster and source are attached only as it nears the viewport, and the source
+ * is detached again once it is far away, which frees its decoder and buffered
  * frames.
  */
 export function LoopVideo({ src, poster, label, eager = false }: { src: string; poster: string; label: string; eager?: boolean }) {
@@ -52,7 +52,9 @@ export function LoopVideo({ src, poster, label, eager = false }: { src: string; 
       },
       { threshold: 0.5 },
     );
-    visible.observe(video);
+    // The frame, not the video: on phones the hero's frame crops its video to
+    // under half, so the video itself never counts as half on screen.
+    visible.observe(video.parentElement ?? video);
     return () => {
       near.disconnect();
       visible.disconnect();

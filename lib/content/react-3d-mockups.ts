@@ -11,11 +11,11 @@ export const react3dMockups: Project = {
   ],
   summary: [
     "React 3D Mockups is an open-source library of 3D device and object mockups for React, built on three.js. Whatever goes on a screen, a component, a video or an iframe, stays live DOM and stays sharp at any angle.",
-    "All 58 models, from phones and foldables to a billboard and a semi trailer, are generated in code at runtime, with no 3D files to host. The package is on npm under the MIT license.",
+    "All 70 models, from phones and foldables to a smart-home display, a billboard and a semi trailer, are generated in code at runtime, with no 3D files to host. The package is on npm under the MIT license.",
   ],
   facts: [
     ["Stack", "TypeScript, React 19, three.js, react-three-fiber, three-bvh-csg"],
-    ["Package", "react-3d-mockups 0.2.0 on npm"],
+    ["Package", "react-3d-mockups 0.3.0 on npm"],
     ["License", "MIT"],
   ],
   sections: [
@@ -46,7 +46,7 @@ export const react3dMockups: Project = {
       type: "text",
       label: "Lineup",
       paragraphs: [
-        "There are 33 devices and 25 objects. Each screen defaults to the real device’s logical resolution, so breakpoints match the hardware.",
+        "There are 45 devices and 25 objects. Each screen defaults to the real device’s logical resolution, so breakpoints match the hardware.",
       ],
     },
     {
@@ -67,10 +67,134 @@ export const react3dMockups: Project = {
       ],
     },
     {
+      type: "full",
+      figure: {
+        file: "home-gallery",
+        kind: "loop",
+        shape: "wide",
+        caption: "The landing page’s gallery, down to the twelve example scenes.",
+      },
+    },
+    {
       type: "embed",
       name: "shelf",
       bleed: true,
       caption: "Live: a book, a tea carton, a poster and a card, each wearing generated art.",
+    },
+    {
+      type: "text",
+      label: "New in 0.3",
+      paragraphs: [
+        "Version 0.3.0 adds twelve devices. The three Pixel 11 phones carry Android’s own status bar, HomeView has the library’s first square screen, and the MacBook Pro PROLED has a Dynamic Island in place of the notch.",
+      ],
+    },
+    {
+      type: "aside",
+      figure: {
+        file: "homeview-explorer",
+        kind: "loop",
+        shape: "tall",
+        caption: "HomeView: tilting the display on its hinge, then a rose pink finish, front and back.",
+      },
+    },
+    {
+      type: "pair",
+      figures: [
+        {
+          file: "pixel-explorer",
+          kind: "loop",
+          shape: "wide",
+          caption: "Pixel 11 Pro: the camera bar on the back, then Canyon, Fog and Olive.",
+        },
+        {
+          file: "proled-explorer",
+          kind: "loop",
+          shape: "wide",
+          caption: "MacBook Pro 14″ PROLED: zooming in on the Dynamic Island, then Space Black.",
+        },
+      ],
+    },
+    {
+      type: "embed",
+      name: "kitchen",
+      bleed: true,
+      caption: "Live: one tea timer on three of the new devices, at their true relative sizes.",
+    },
+    {
+      type: "text",
+      label: "Surfaces",
+      paragraphs: [
+        "Paper, cloth, kraft board, timber and cord have a grain drawn in code, so there are no textures to download. Glass and gloss catch the studio’s light as a model turns.",
+      ],
+    },
+    {
+      type: "pair",
+      figures: [
+        {
+          file: "surface-vinyl",
+          kind: "still",
+          shape: "tall",
+          caption: "A record’s grooves throw wedges of light, as pressed vinyl does.",
+        },
+        {
+          file: "surface-book",
+          kind: "still",
+          shape: "tall",
+          caption: "A book’s page block shows its leaves, under a buckram cover.",
+        },
+      ],
+    },
+    {
+      type: "pair",
+      figures: [
+        {
+          file: "surface-card",
+          kind: "still",
+          shape: "tall",
+          caption: "A payment card’s number is embossed, and tipped in gold.",
+        },
+        {
+          file: "surface-cord",
+          kind: "still",
+          shape: "tall",
+          caption: "A shopping bag’s handles are twisted three-ply cord.",
+        },
+      ],
+    },
+    {
+      type: "pair",
+      figures: [
+        {
+          file: "surface-mat",
+          kind: "still",
+          shape: "tall",
+          caption: "A frame’s mat is cut at 45°, showing its white core.",
+        },
+        {
+          file: "surface-wood",
+          kind: "still",
+          shape: "tall",
+          caption: "An A-frame sign has timber grain on its rails.",
+        },
+      ],
+    },
+    {
+      type: "full",
+      figure: {
+        file: "vinyl-explorer",
+        kind: "loop",
+        shape: "wide",
+        caption: "Turning the record: highlights sweep across the grooves, then the back of the sleeve.",
+      },
+    },
+    {
+      type: "aside",
+      figure: {
+        file: "card-explorer",
+        kind: "loop",
+        shape: "tall",
+        caption: "Payment card: a typed name is embossed on the plastic, then tipped in gold.",
+      },
     },
     {
       type: "text",
@@ -132,10 +256,19 @@ export const react3dMockups: Project = {
     {
       type: "full",
       figure: {
+        file: "feed",
+        kind: "loop",
+        shape: "wide",
+        caption: "A feed on a phone’s screen: likes and scrolling, while the phone still turns.",
+      },
+    },
+    {
+      type: "full",
+      figure: {
         file: "walkthrough",
         kind: "video",
         shape: "wide",
-        caption: "Spinning a phone, filtering the gallery, folding a Z Fold 8 and adding expenses in Ledger.",
+        caption: "Spinning a phone, the gallery, folding a Z Fold 8, a PROLED MacBook, and Ledger.",
       },
     },
     {
@@ -144,6 +277,22 @@ export const react3dMockups: Project = {
       paragraphs: [
         "Ports and speaker holes are cut with CSG at runtime, and a frame is drawn only when something changes. A renderer-agnostic core holds the specs; the React layer renders them with react-three-fiber.",
       ],
+    },
+    {
+      type: "text",
+      label: "Video",
+      paragraphs: [
+        "The stage can take its time from a video’s frame number, so [Remotion](https://www.remotion.dev) can render scenes to video. The repository has the source of this film and of three campaign films.",
+      ],
+    },
+    {
+      type: "full",
+      figure: {
+        file: "film",
+        kind: "video",
+        shape: "wide",
+        caption: "The library’s own film, with music, from when it had 58 models.",
+      },
     },
     {
       type: "text",
@@ -167,7 +316,7 @@ export const react3dMockups: Project = {
         file: "campaign",
         kind: "loop",
         shape: "wide",
-        caption: "Aperture Festival: turning the 14 × 48 ft billboard to walk around it.",
+        caption: "Aperture Festival: walking all the way round the 14 × 48 ft billboard, back included.",
       },
     },
     {
@@ -231,6 +380,40 @@ export const react3dMockups: Project = {
       type: "pair",
       figures: [
         {
+          file: "stream",
+          kind: "loop",
+          shape: "tall",
+          caption: "Prism: the title you pick becomes the TV’s live home screen.",
+        },
+        {
+          file: "ambient",
+          kind: "loop",
+          shape: "tall",
+          caption: "Ambient: a TV that hangs like a picture, changing channels of generative art.",
+        },
+      ],
+    },
+    {
+      type: "pair",
+      figures: [
+        {
+          file: "atlas",
+          kind: "loop",
+          shape: "wide",
+          caption: "Atlas: three covers for one issue of a magazine, in matte or gloss.",
+        },
+        {
+          file: "matchday",
+          kind: "loop",
+          shape: "wide",
+          caption: "Alcântara FC: a TV broadcast and a watch read one running match clock.",
+        },
+      ],
+    },
+    {
+      type: "pair",
+      figures: [
+        {
           file: "phone-landing",
           kind: "loop",
           shape: "phone",
@@ -241,6 +424,23 @@ export const react3dMockups: Project = {
           kind: "loop",
           shape: "phone",
           caption: "Ledger on a phone: adding expenses updates all three devices.",
+        },
+      ],
+    },
+    {
+      type: "pair",
+      figures: [
+        {
+          file: "phone-explorer",
+          kind: "loop",
+          shape: "phone",
+          caption: "HomeView’s page on a phone, turning the model by touch.",
+        },
+        {
+          file: "phone-cafe",
+          kind: "loop",
+          shape: "phone",
+          caption: "Ninefold on a phone: closing the shop and repainting it.",
         },
       ],
     },

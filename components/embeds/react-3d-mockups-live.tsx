@@ -9,6 +9,7 @@ import styles from "./react-3d-mockups.module.css";
  */
 const scenes = {
   desk: lazy(() => import("./react-3d-mockups-scenes").then((m) => ({ default: m.DeskScene }))),
+  kitchen: lazy(() => import("./react-3d-mockups-scenes").then((m) => ({ default: m.KitchenScene }))),
   shelf: lazy(() => import("./react-3d-mockups-scenes").then((m) => ({ default: m.ShelfScene }))),
   street: lazy(() => import("./react-3d-mockups-scenes").then((m) => ({ default: m.StreetScene }))),
 };
