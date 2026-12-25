@@ -268,7 +268,7 @@ export const react3dMockups: Project = {
         file: "walkthrough",
         kind: "video",
         shape: "wide",
-        caption: "Spinning a phone, filtering the gallery, folding a Z Fold 8 and adding expenses in Ledger.",
+        caption: "Spinning a phone, the gallery, folding a Z Fold 8, a PROLED MacBook, and Ledger.",
       },
     },
     {
@@ -380,6 +380,40 @@ export const react3dMockups: Project = {
       type: "pair",
       figures: [
         {
+          file: "stream",
+          kind: "loop",
+          shape: "tall",
+          caption: "Prism: the title you pick becomes the TV’s live home screen.",
+        },
+        {
+          file: "ambient",
+          kind: "loop",
+          shape: "tall",
+          caption: "Ambient: a TV that hangs like a picture, changing channels of generative art.",
+        },
+      ],
+    },
+    {
+      type: "pair",
+      figures: [
+        {
+          file: "atlas",
+          kind: "loop",
+          shape: "wide",
+          caption: "Atlas: three covers for one issue of a magazine, in matte or gloss.",
+        },
+        {
+          file: "matchday",
+          kind: "loop",
+          shape: "wide",
+          caption: "Alcântara FC: a TV broadcast and a watch read one running match clock.",
+        },
+      ],
+    },
+    {
+      type: "pair",
+      figures: [
+        {
           file: "phone-landing",
           kind: "loop",
           shape: "phone",
@@ -390,6 +424,23 @@ export const react3dMockups: Project = {
           kind: "loop",
           shape: "phone",
           caption: "Ledger on a phone: adding expenses updates all three devices.",
+        },
+      ],
+    },
+    {
+      type: "pair",
+      figures: [
+        {
+          file: "phone-explorer",
+          kind: "loop",
+          shape: "phone",
+          caption: "HomeView’s page on a phone, turning the model by touch.",
+        },
+        {
+          file: "phone-cafe",
+          kind: "loop",
+          shape: "phone",
+          caption: "Ninefold on a phone: closing the shop and repainting it.",
         },
       ],
     },
