@@ -9,9 +9,12 @@ import {
   Book,
   BusShelter,
   GreetingCard,
+  HomeView,
+  IPad,
   IPhone,
   Laptop,
   MockupCanvas,
+  Pixel,
   PosterFrame,
   ProductBox,
   usePrefersReducedMotion,
@@ -27,8 +30,13 @@ import {
   ShopWatch,
   SneakerBoard,
   SneakerSixSheet,
+  TEA_STEPS,
+  TeaDisplay,
   TeaFront,
+  TeaPhone,
+  TeaRecipe,
   TeaSide,
+  type TeaTimer,
 } from "./react-3d-mockups-screens";
 
 /** Phones get the same scenes from further back. */
@@ -98,6 +106,65 @@ export function DeskScene() {
         >
           <ShopWatch active={active} />
         </AppleWatch>
+      </Sway>
+    </MockupCanvas>
+  );
+}
+
+/** Models keep their own units; these bring the iPad mini and the Pixel to HomeView's 50 mm. */
+const TABLET_TO_HOMEVIEW = 64 / 50;
+const PIXEL_TO_HOMEVIEW = 36.66 / 50;
+
+/** Three of 0.3.0's devices at their true relative sizes, one tea timer: an iPad mini, a HomeView and a Pixel. */
+export function KitchenScene() {
+  const reduced = usePrefersReducedMotion();
+  const narrow = useNarrow();
+  const [timer, setTimer] = useState<TeaTimer>({ step: 1, left: 28 });
+  useEffect(() => {
+    if (reduced) return;
+    const id = window.setInterval(
+      () =>
+        setTimer(({ step, left }) => {
+          if (left > 1) return { step, left: left - 1 };
+          const next = (step + 1) % TEA_STEPS.length;
+          return { step: next, left: TEA_STEPS[next].seconds };
+        }),
+      1000,
+    );
+    return () => window.clearInterval(id);
+  }, [reduced]);
+
+  return (
+    <MockupCanvas
+      label="A HomeView, an iPad mini and a Pixel 11 Pro showing one tea timer"
+      dpr={[1, 1.5]}
+      camera={{ position: [0, 0.8, narrow ? 14.5 : 10.4], fov: 34 }}
+      shadowY={narrow ? -3.4 : undefined}
+    >
+      <Sway>
+        <IPad
+          variant="ipadmini"
+          orientation="landscape"
+          color="starlight"
+          position={narrow ? [0, 2.3, 0] : [-3.05, 0, 0.2]}
+          rotation={[-0.08, narrow ? 0 : 0.35, 0]}
+          scale={TABLET_TO_HOMEVIEW}
+        >
+          <TeaRecipe {...timer} />
+        </IPad>
+        <HomeView color="starlight" position={narrow ? [-0.95, -1.1, 0.6] : [1.1, 0, 0]} rotation={[0, narrow ? 0.15 : 0, 0]}>
+          <TeaDisplay {...timer} />
+        </HomeView>
+        <Pixel
+          variant="11pro"
+          color="olive"
+          position={narrow ? [1.6, -1, 0.9] : [3.8, 0, 0.5]}
+          rotation={[-0.08, -0.4, 0]}
+          scale={PIXEL_TO_HOMEVIEW}
+          statusBar={{ color: "#1f2a20" }}
+        >
+          <TeaPhone {...timer} />
+        </Pixel>
       </Sway>
     </MockupCanvas>
   );

@@ -80,6 +80,74 @@ export function ShopWatch({ active }: { active: number }) {
   );
 }
 
+/** A pot of tea, one step at a time: the kitchen scene's three screens read the same step and clock. */
+export const TEA_STEPS = [
+  { name: "Warm the pot", note: "Swirl hot water, then empty it", seconds: 20 },
+  { name: "Steep", note: "80°C, lid on", seconds: 45 },
+  { name: "Pour", note: "Share between two cups", seconds: 15 },
+] as const;
+
+export type TeaTimer = { step: number; left: number };
+
+const clock = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+
+/** The smart display: the step's time, in a ring that empties. */
+export function TeaDisplay({ step, left }: TeaTimer) {
+  const s = TEA_STEPS[step];
+  return (
+    <div className={styles.tea}>
+      <div className={styles.teaRing} style={{ background: `conic-gradient(#c9dc9a ${left / s.seconds}turn, #31513d 0)` }}>
+        <div className={styles.teaFace}>
+          <div className={styles.teaTime}>{clock(left)}</div>
+          <div className={styles.teaStep}>{s.name}</div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/** The tablet, in landscape: the recipe, with the step under way picked out. */
+export function TeaRecipe({ step, left }: TeaTimer) {
+  return (
+    <div className={styles.recipe}>
+      <div className={styles.recipeArt}>
+        <img src={img("tea")} alt="" />
+      </div>
+      <div className={styles.recipeText}>
+        <div className={styles.recipeName}>Jasmine Green</div>
+        <ol className={styles.recipeSteps}>
+          {TEA_STEPS.map((s, i) => (
+            <li key={s.name} data-on={i === step || undefined} data-done={i < step || undefined}>
+              <span>{s.name}</span>
+              <span className={styles.recipeClock}>{clock(i === step ? left : s.seconds)}</span>
+              <span className={styles.recipeNote}>{s.note}</span>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  );
+}
+
+/** The phone: the same timer, with the step to come. */
+export function TeaPhone({ step, left }: TeaTimer) {
+  const s = TEA_STEPS[step];
+  const next = TEA_STEPS[(step + 1) % TEA_STEPS.length];
+  return (
+    <div className={styles.teaPhone}>
+      <div className={styles.teaPhoneArt}>
+        <img src={img("mug")} alt="" />
+      </div>
+      <div className={styles.teaPhoneStep}>{s.name}</div>
+      <div className={styles.teaPhoneTime}>{clock(left)}</div>
+      <div className={styles.teaPhoneBar}>
+        <div style={{ transform: `scaleX(${1 - left / s.seconds})` }} />
+      </div>
+      <div className={styles.teaPhoneNext}>Next: {next.name.toLowerCase()}</div>
+    </div>
+  );
+}
+
 export function BookCover() {
   return (
     <div className={styles.cover}>

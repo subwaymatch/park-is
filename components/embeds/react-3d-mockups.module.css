@@ -12,12 +12,14 @@
 .desk {
   height: calc(var(--content) * 9 / 16);
 }
+.kitchen,
 .shelf,
 .street {
   height: calc(var(--content) / 2);
 }
 @media (max-width: 640px) {
-  .desk {
+  .desk,
+  .kitchen {
     height: calc(var(--content) * 5 / 4);
   }
   .shelf,
@@ -216,6 +218,148 @@
 .watchSub {
   font-size: 13px;
   color: #a5a59c;
+}
+
+/* ---- Kitchen: a tea timer on a smart display, a tablet and a phone ---- */
+.tea {
+  height: 100%;
+  display: grid;
+  place-items: center;
+  background: #1d3627;
+  color: #f1ecdc;
+  font-family: var(--font-inter), Inter, system-ui, sans-serif;
+}
+.teaRing {
+  width: 400px;
+  height: 400px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+.teaFace {
+  width: 348px;
+  height: 348px;
+  border-radius: 50%;
+  background: #1d3627;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 8px;
+}
+.teaTime {
+  font-size: 112px;
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.teaStep {
+  font-size: 28px;
+  color: #c9dc9a;
+}
+.recipe {
+  height: 100%;
+  display: grid;
+  grid-template-columns: 0.82fr 1fr;
+  background: #f4f1e6;
+  color: #1f2a20;
+  font-family: var(--font-inter), Inter, system-ui, sans-serif;
+}
+.recipeArt {
+  display: grid;
+  place-items: center;
+  background: #23412f;
+}
+.recipeArt img {
+  width: 88%;
+  object-fit: contain;
+}
+.recipeText {
+  display: grid;
+  align-content: center;
+  gap: 30px;
+  padding: 0 56px;
+}
+.recipeName {
+  font-size: 62px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+.recipeSteps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.recipeSteps li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  row-gap: 4px;
+  padding: 22px 0;
+  border-top: 2px solid #dcd8c8;
+  font-size: 30px;
+  font-weight: 600;
+  opacity: 0.45;
+}
+.recipeSteps li[data-on] {
+  opacity: 1;
+}
+.recipeSteps li[data-done] > :first-child {
+  text-decoration: line-through;
+}
+.recipeClock {
+  font-variant-numeric: tabular-nums;
+}
+.recipeNote {
+  grid-column: 1 / -1;
+  font-size: 22px;
+  font-weight: 400;
+  color: #5c665a;
+}
+.teaPhone {
+  height: 100%;
+  display: grid;
+  grid-template-rows: 1fr auto auto auto auto;
+  padding: var(--mockup-safe-area-top, 0px) 32px 64px;
+  background: #dfe7cf;
+  color: #1f2a20;
+  font-family: var(--font-inter), Inter, system-ui, sans-serif;
+}
+.teaPhoneArt {
+  min-height: 0;
+  display: grid;
+  place-items: center;
+}
+.teaPhoneArt img {
+  width: 78%;
+  object-fit: contain;
+}
+.teaPhoneStep {
+  font-size: 30px;
+  font-weight: 600;
+}
+.teaPhoneTime {
+  font-size: 116px;
+  font-weight: 700;
+  letter-spacing: -0.06em;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+}
+.teaPhoneBar {
+  height: 10px;
+  margin: 18px 0;
+  border-radius: 99px;
+  background: #c0cbab;
+  overflow: hidden;
+}
+.teaPhoneBar div {
+  height: 100%;
+  background: #23412f;
+  transform-origin: left;
+}
+.teaPhoneNext {
+  font-size: 22px;
+  color: #56614f;
 }
 
 /* ---- Print: book, tea box, poster, card ---- */
