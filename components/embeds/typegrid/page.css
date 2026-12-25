@@ -172,7 +172,7 @@
     );
   }
 
-  /* Tally: twelve columns, four numbers and thirteen days, on two lines with one cell left empty */
+  /* Tally: twelve columns, four numbers and a count to twelve, on two lines with one cell left empty */
   .intro {
     row-gap: 64px;
     margin-top: clamp(40px, 6.5vw, 96px);
@@ -198,7 +198,7 @@
     transform-box: fill-box;
   }
 
-  .tally--days circle:not(:last-of-type) {
+  .tally--count circle:not(:last-of-type) {
     fill: var(--pale-red);
   }
 
@@ -890,12 +890,12 @@
       animation: tg-adjust 9.6s cubic-bezier(0.65, 0, 0.35, 1) calc(var(--i) * 2.4s) infinite;
     }
 
-    /* The days are counted, and the last one is the 13th. */
-    .tally--days circle {
+    /* The columns are counted, and the last one is the twelfth. */
+    .tally--count circle {
       animation: tg-count-up 8s linear calc(var(--i) * 0.4s) infinite;
     }
 
-    .tally--days circle:last-of-type {
+    .tally--count circle:last-of-type {
       transform-origin: 50% 50%;
       animation-name: tg-arrive;
     }
