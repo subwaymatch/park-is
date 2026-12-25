@@ -64,9 +64,11 @@ the mark on stationery, screens and a sign, and `abstract/`, the mark on abstrac
 transparent backgrounds. In every one the wordmark is the vector, set in afterwards: the model's own drawing of it
 was painted out and the outline placed over it, smaller, at the same angle.
 
-The videos are H.264 with no audio track, recorded from the live sites with Playwright, except layeris's `intro.mp4`,
-the video from its docs site, which has sound. Loops play only while on screen, and not at all when the visitor
-prefers reduced motion. Their posters load as they near the viewport, since a project page holds many of them.
+The videos are H.264 with no audio track, recorded from the live sites with Playwright, except two that have sound:
+layeris's `intro.mp4`, the video from its docs site, and React 3D Mockups' `film.mp4`, the library's own film. The
+`surface-*.jpg` stills of React 3D Mockups are close-ups of its models, rendered with the package itself. Loops play
+only while on screen, and not at all when the visitor prefers reduced motion. Their posters load as they near the
+viewport, since a project page holds many of them.
 
 A figure of kind `youtube` plays a YouTube video by its ID (`components/youtube.tsx`). The page shows the poster from
 the media folder and a play button, and loads YouTube's player, from youtube-nocookie.com, only once it's clicked.
