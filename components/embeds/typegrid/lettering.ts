@@ -1,6 +1,20 @@
 // The plates made of letters. Like those in art.ts, each does nothing if its element is not on the page.
 
-import { canvas, find, GRAY, gutter, INK, INTER, PAPER, type Paint, type Point, RED, type Stage, TEAL } from "./stage";
+import {
+  canvas,
+  find,
+  GRAY,
+  gutter,
+  INK,
+  INTER,
+  PAPER,
+  type Paint,
+  type Point,
+  RED,
+  type Stage,
+  TEAL,
+  whileNear,
+} from "./stage";
 
 const face = (size: number) => `600 ${size}px ${INTER}`;
 
@@ -30,7 +44,47 @@ function spell(context: CanvasRenderingContext2D, word: string, x: number, y: nu
   return end;
 }
 
+// Where the ink of the digits from 0 to 9 begins, in ems. A month never starts with 0.
+const DIGITS = [0, 0.046, 0.062, 0.053, 0.052, 0.051, 0.051, 0.041, 0.051, 0.051];
+
+/** The calendar shows the month it is for the reader, and marks today. It looks again whenever it is seen again. */
+function calendar(stage: Stage) {
+  const element = find(stage, ".calendar");
+  if (!element) return;
+  let shown = "";
+  const show = () => {
+    const now = new Date();
+    if (now.toDateString() === shown) return;
+    shown = now.toDateString();
+    const [year, month, today] = [now.getFullYear(), now.getMonth(), now.getDate()];
+    const days = new Date(year, month + 1, 0).getDate();
+    // Weeks begin on Monday, and columns are counted from one.
+    const first = ((new Date(year, month, 1).getDay() + 6) % 7) + 1;
+    const weeks = Math.ceil((first - 1 + days) / 7);
+    element.style.setProperty("--first", String(first));
+    element.style.setProperty("--weeks", String(month < 9 ? weeks : 4));
+    const number = String(month + 1);
+    element.querySelector("b")!.textContent = number;
+    element.style.setProperty("--indent", `${-DIGITS[Number(number[0])]}em`);
+    element.querySelector("div")!.replaceChildren(
+      ...Array.from({ length: days }, (_, n) => {
+        const day = document.createElement("i");
+        day.style.setProperty("--n", String(n));
+        day.classList.toggle("is-today", n + 1 === today);
+        return day;
+      }),
+    );
+    const date = now.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" });
+    find(stage, "#today")!.textContent = `Today is ${date}.`;
+  };
+  show();
+  whileNear(stage, element, show);
+  document.addEventListener("visibilitychange", show, { signal: stage.signal });
+}
+
 export function lettering(stage: Stage) {
+  calendar(stage);
+
   // A canvas does not wait for the typeface by itself.
   const ready = document.fonts.load(face(20)).catch(() => {});
   const spelled = (selector: string, paint: Paint) => void ready.then(() => canvas(stage, selector, paint));
