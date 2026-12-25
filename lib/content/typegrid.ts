@@ -4,12 +4,12 @@ export const typegrid: Project = {
   slug: "typegrid",
   name: "Typegrid",
   year: "2013",
-  revived: "2026",
-  tagline: "An exploration of twelve columns, from posters and stamps to a subway map.",
+  tagline: "A tiny, flexible grid system in CSS and LESS.",
   links: [],
   summary: [
-    "Typegrid is an exploration of one idea, the twelve-column grid, tried on things that have nothing to do with a browser: posters, stamps, book covers, record sleeves, a calendar and a subway map.",
-    "The name, the logo and the poster come from a grid system for designers and developers that I released in 2013.",
+    "Typegrid was a tiny CSS library that I released in 2013, a grid system for designers and developers without the bells and whistles. It began as plain CSS, and I converted it to LESS to make it more flexible: four numbers, for the columns, their width, the gutter and the widescreen column, drew every column on a page.",
+    "It made one layout fit a phone, a tablet and a desktop, at a time when that meant floats, clearfixes and a calculator.",
+    "Browsers now support grids natively, so a grid library is no longer needed. This page is an exploration based on the idea behind the project: the same twelve columns, tried on posters, stamps, book covers, record sleeves, a calendar and a subway map.",
   ],
   facts: [
     [

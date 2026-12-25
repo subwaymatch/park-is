@@ -1,0 +1,466 @@
+/* The mark on Typegrid's layouts (park-posters.tsx). The sheets stand on the
+   same twelve columns, 40px apart on a wide window, and have Typegrid's square
+   corners. Movement waits for the figure to be seen and stops off screen, as
+   in park.module.css; without it every sheet shows its finished state. */
+
+.columns,
+.map,
+.covers,
+.wall,
+.night {
+  --gutter: 40px;
+  letter-spacing: -0.014em;
+}
+
+.columns *,
+.map *,
+.covers *,
+.wall *,
+.night * {
+  animation-play-state: paused;
+}
+
+.columns[data-visible] *,
+.map[data-visible] *,
+.covers[data-visible] *,
+.wall[data-visible] *,
+.night[data-visible] * {
+  animation-play-state: running;
+}
+
+/* Columns: each bar is longer than the sheet and slides up and down behind a
+   mask, one a little after another, so a wave of colour crosses the letters. */
+
+.columns svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  fill: #111111;
+}
+
+.columns[data-seen] .bar {
+  animation: bar 7s ease-in-out calc(var(--i) * -0.42s) infinite alternate;
+}
+
+@keyframes bar {
+  from {
+    transform: translateY(-96px);
+  }
+  to {
+    transform: translateY(96px);
+  }
+}
+
+/* Four lines */
+
+.map {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: var(--gutter);
+}
+
+.map svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.track,
+.train,
+.closed {
+  fill: none;
+}
+
+.track {
+  stroke-width: 23px;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.closed {
+  stroke: #cfcfcf;
+  stroke-width: 0.7px;
+  stroke-dasharray: 1.6 1.6;
+}
+
+.stop {
+  fill: #ffffff;
+}
+
+.terminal {
+  fill: #ffffff;
+  stroke: #111111;
+  stroke-width: 5px;
+}
+
+/* A white edge keeps a name clear of the track it stands on. */
+.map text {
+  fill: #111111;
+  font-size: 17px;
+  paint-order: stroke;
+  stroke: #ffffff;
+  stroke-width: 6px;
+  stroke-linejoin: round;
+}
+
+.map .note {
+  fill: #8f8f8f;
+}
+
+.train {
+  stroke: #ffffff;
+  stroke-width: 6px;
+  stroke-linecap: round;
+  stroke-dasharray: 7 200;
+  stroke-dashoffset: -46;
+}
+
+.map[data-seen] .train {
+  animation: train 8s cubic-bezier(0.5, 0, 0.5, 1) calc(var(--i) * -1.7s) infinite alternate;
+}
+
+@keyframes train {
+  from {
+    stroke-dashoffset: -3;
+  }
+  to {
+    stroke-dashoffset: -90;
+  }
+}
+
+/* Covers */
+
+.covers {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--gutter);
+}
+
+.cover {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 2 / 3;
+  display: flex;
+  flex-direction: column;
+  font-size: 15px;
+  line-height: 20px;
+}
+
+.cover b,
+.cover span {
+  padding: 14px 18px;
+}
+
+.cover b {
+  order: -1;
+  font-weight: 600;
+}
+
+.cover svg {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  overflow: hidden;
+}
+
+.covers[data-seen] .row {
+  animation: row 5s linear infinite;
+}
+
+@keyframes row {
+  to {
+    transform: translateX(calc(var(--pitch) * var(--way)));
+  }
+}
+
+/* The wall: two halves, then a third and the rest */
+
+.wall {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--gutter);
+}
+
+.half,
+.third,
+.rest {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.half {
+  grid-column: span 6;
+  aspect-ratio: 540 / 660;
+}
+
+.third {
+  grid-column: span 4;
+}
+
+.rest {
+  grid-column: span 8;
+  aspect-ratio: 733.33 / 540;
+}
+
+.fill {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.head {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin: 0;
+  padding: 24px;
+  font-size: 15px;
+  line-height: 20px;
+}
+
+.head b {
+  font-weight: 600;
+}
+
+/* The column is a window onto the same sheet in paper on ink. It moves one way
+   and its contents the other, so the sheet itself stands still. */
+
+.sheet,
+.sheet > div {
+  position: absolute;
+  inset: 0;
+}
+
+.letter {
+  position: absolute;
+  left: 14%;
+  bottom: -9%;
+  height: 92%;
+  width: auto;
+  fill: #111111;
+}
+
+.window {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  width: 17.5%;
+  transform: translateX(260%);
+  background: #111111;
+}
+
+.window > div {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 571.43%;
+  transform: translateX(-45.5%);
+}
+
+.window .letter {
+  fill: #f2f2f2;
+}
+
+.window .head {
+  color: #f2f2f2;
+}
+
+.wall[data-seen] .window {
+  animation: window 9s cubic-bezier(0.65, 0, 0.35, 1) infinite alternate;
+}
+
+.wall[data-seen] .window > div {
+  animation: contents 9s cubic-bezier(0.65, 0, 0.35, 1) infinite alternate;
+}
+
+@keyframes window {
+  from {
+    transform: translateX(40%);
+  }
+  to {
+    transform: translateX(431.43%);
+  }
+}
+
+@keyframes contents {
+  from {
+    transform: translateX(-7%);
+  }
+  to {
+    transform: translateX(-75.5%);
+  }
+}
+
+.weight path {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: var(--w);
+}
+
+.weight:nth-of-type(3) path {
+  stroke: #ee4432;
+}
+
+.wall[data-seen] .weight path {
+  animation: weight 6s ease-in-out calc(var(--i) * -0.5s) infinite alternate;
+}
+
+@keyframes weight {
+  from {
+    stroke-width: calc(var(--w) * 0.72);
+  }
+  to {
+    stroke-width: calc(var(--w) * 1.28);
+  }
+}
+
+.print {
+  mix-blend-mode: multiply;
+}
+
+.wall[data-seen] .print {
+  animation: print 9s cubic-bezier(0.65, 0, 0.35, 1) infinite alternate;
+}
+
+@keyframes print {
+  from,
+  20% {
+    transform: none;
+  }
+  80%,
+  to {
+    transform: translate(calc((var(--i) - 1.5) * 26px), calc((var(--i) - 1.5) * -14px));
+  }
+}
+
+/* Night */
+
+.night {
+  aspect-ratio: 76 / 27;
+  background: #111111;
+}
+
+.night svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.lit {
+  fill: #ffffff;
+}
+
+.up {
+  fill: #ee4432;
+}
+
+.night[data-seen] .lit {
+  animation:
+    on 0.01s linear calc(var(--c) * 0.022s + var(--i) * 0.05s) backwards,
+    flicker 11s steps(1) calc(var(--i) * -1.9s) infinite;
+}
+
+@keyframes on {
+  from {
+    fill: #262626;
+  }
+}
+
+@keyframes flicker {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  94% {
+    opacity: 0.35;
+  }
+  95.5% {
+    opacity: 1;
+  }
+}
+
+/* The canvases: two run the width of the window, the towers the width of the page. */
+
+.wide {
+  display: block;
+  width: 100%;
+  height: clamp(300px, 46vw, 720px);
+}
+
+.towers {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1120 / 500;
+}
+
+@media (max-width: 999px) {
+  .map,
+  .covers,
+  .wall {
+    --gutter: 24px;
+  }
+
+  .map text {
+    font-size: 21px;
+  }
+}
+
+@media (max-width: 640px) {
+  .map,
+  .covers,
+  .wall {
+    --gutter: 16px;
+  }
+
+  .map,
+  .covers {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .map {
+    row-gap: 32px;
+  }
+
+  .map text {
+    font-size: 24px;
+  }
+
+  .cover {
+    font-size: 13px;
+  }
+
+  .cover b,
+  .cover span {
+    padding: 8px 12px;
+  }
+
+  .half,
+  .third,
+  .rest {
+    grid-column: 1 / -1;
+  }
+
+  .third {
+    aspect-ratio: 347 / 420;
+  }
+
+  .rest {
+    aspect-ratio: 1;
+  }
+
+  .head {
+    padding: 16px;
+    font-size: 14px;
+  }
+
+  .night {
+    aspect-ratio: 3 / 2;
+  }
+
+  .towers {
+    aspect-ratio: 1 / 1.5;
+  }
+}

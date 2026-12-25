@@ -66,10 +66,11 @@ surface colour, so their frames have no hairline edge.
 
 Park has no site to record, so it has no clips: `heroEmbed` in its content file names a live component that fills the
 hero instead. Its folder holds `og.jpg`, the Open Graph image; `behance-ribbon.svg`, Behance's featured ribbon redrawn
-as a vector for the Featured fact; and two folders of generated pictures (GPT Image 2.6, low quality): `mockups/`,
-the mark on stationery, screens and a sign, and `abstract/`, the mark on abstract fields and on cut-outs with
-transparent backgrounds. In every one the wordmark is the vector, set in afterwards: the model's own drawing of it
-was painted out and the outline placed over it, smaller, at the same angle.
+as a vector for the Featured fact; and two folders of generated pictures (GPT Image 2.6, low quality): `mockups/`, the
+mark on stationery, screens and a sign, and `abstract/`, the mark on abstract fields and on cut-outs with transparent
+backgrounds. In every one the wordmark is the vector, set in afterwards: the model's own drawing of it was painted out
+and the outline placed over it, smaller, at the same angle. Its last section, the mark on Typegrid's layouts, is drawn
+in code (`components/embeds/park-posters.tsx`) and has no files.
 
 Typegrid's folder also holds `og.jpg`, the Open Graph image; `behance-ribbon.svg`, the blue Best of Behance ribbon for
 its Featured fact, drawn like Park's; the pictures on its page, in `2013/`, `seoul/`, `switzerland/` and `trains/`;
