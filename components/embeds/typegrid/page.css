@@ -561,12 +561,13 @@
       ),
       repeating-linear-gradient(90deg, #000 0 calc(60 * var(--k)), transparent 0 calc(100 * var(--k)));
     mask-repeat: no-repeat;
+    /* The columns reach a pixel up into the curve: masks that only touch leave a white line when the join falls between two pixels. */
     mask-position:
       0 0,
-      0 calc(580 * var(--k));
+      0 calc(580 * var(--k) - 1px);
     mask-size:
       100% calc(580 * var(--k)),
-      100% calc(280 * var(--k));
+      100% calc(280 * var(--k) + 2px);
   }
 
   .arches i::before {
