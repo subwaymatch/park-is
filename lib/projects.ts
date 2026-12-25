@@ -6,6 +6,7 @@ import { park } from "./content/park";
 import { react3dMockups } from "./content/react-3d-mockups";
 import { samsungDrs } from "./content/samsung-drs";
 import { tabbied } from "./content/tabbied";
+import { typegrid } from "./content/typegrid";
 
 export type Link = { label: string; url: string };
 
@@ -57,7 +58,9 @@ export type Block =
    * A live component from components/embeds/<slug>.tsx, by name: patterns,
    * sliders, 3D scenes. `bleed` runs it the full width of the window.
    */
-  | { type: "embed"; name: string; caption?: string; bleed?: boolean };
+  | { type: "embed"; name: string; caption?: string; bleed?: boolean }
+  /** A whole page of the project's own, by name like an `embed`, with its own headings, captions and spacing. */
+  | { type: "page"; name: string };
 
 /** A small image before a fact's value, such as an award badge: a file in the project's media folder. */
 export type FactBadge = { file: string; width: number; height: number };
@@ -91,7 +94,7 @@ export type Project = {
   heroTone: "light" | "dark";
 };
 
-export const projects: Project[] = [tabbied, dataslope, react3dMockups, layeris, samsungDrs, dashhour, park];
+export const projects: Project[] = [tabbied, dataslope, react3dMockups, layeris, samsungDrs, dashhour, typegrid, park];
 
 export function getProject(slug: string) {
   return projects.find((p) => p.slug === slug);

@@ -2,7 +2,7 @@
   "name": "park-is",
   "version": "1.0.0",
   "private": true,
-  "description": "Ye Joo Park's portfolio: Tabbied, Dataslope, React 3D Mockups, layeris, Samsung DRS, DashHour and Park.",
+  "description": "Ye Joo Park's portfolio: Tabbied, Dataslope, React 3D Mockups, layeris, Samsung DRS, DashHour, Typegrid and Park.",
   "type": "module",
   "packageManager": "pnpm@10.28.0",
   "scripts": {
@@ -13,6 +13,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@fontsource-variable/archivo": "^5.3.1",
     "@react-three/drei": "^10.7.9",
     "@react-three/fiber": "^9.8.2",
     "@vinext/cloudflare": "^1.1.1",

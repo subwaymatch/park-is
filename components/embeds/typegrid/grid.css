@@ -1,0 +1,68 @@
+.typegrid {
+  /*
+   * The grid the page is set on: public/media/typegrid/typegrid.css, which the page offers as a download, cut down to
+   * the classes used here and fitted to this site.
+   *
+   * The original is 960 or 1200 pixels wide. Here the twelve columns are exactly as wide as this site's own column at
+   * every width: the container hangs half a gutter out on both sides, and a row takes that half gutter back.
+   */
+  & {
+    --columns: 12;
+    --gutter-width: 40;
+    --tg-gutter: calc(var(--gutter-width) * 0.4px);
+  }
+
+  @media (min-width: 768px) {
+    & {
+      --tg-gutter: calc(var(--gutter-width) * 0.6px);
+    }
+  }
+
+  @media (min-width: 1000px) {
+    & {
+      --tg-gutter: calc(var(--gutter-width) * 1px);
+    }
+  }
+
+  .tg-container {
+    margin-inline: calc(var(--tg-gutter) / -2);
+  }
+
+  .tg-row {
+    display: grid;
+    grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+    column-gap: var(--tg-gutter);
+    padding-inline: calc(var(--tg-gutter) / 2);
+  }
+
+  /* Columns stack until a class says otherwise. */
+  .tg-row > * {
+    grid-column: 1 / -1;
+    min-width: 0;
+  }
+
+  @media (max-width: 767px) {
+    .mobile-2 { grid-column: auto / span 2; }
+    .mobile-4 { grid-column: auto / span 4; }
+    .mobile-6 { grid-column: auto / span 6; }
+    .mobile-12 { grid-column: auto / span 12; }
+  }
+
+  @media (min-width: 768px) and (max-width: 999px) {
+    .tablet-1 { grid-column: auto / span 1; }
+    .tablet-2 { grid-column: auto / span 2; }
+    .tablet-3 { grid-column: auto / span 3; }
+    .tablet-4 { grid-column: auto / span 4; }
+    .tablet-6 { grid-column: auto / span 6; }
+    .tablet-8 { grid-column: auto / span 8; }
+  }
+
+  @media (min-width: 1000px) {
+    .col-2 { grid-column: auto / span 2; }
+    .col-3 { grid-column: auto / span 3; }
+    .col-4 { grid-column: auto / span 4; }
+    .col-6 { grid-column: auto / span 6; }
+    .col-8 { grid-column: auto / span 8; }
+    .col-12 { grid-column: auto / span 12; }
+  }
+}

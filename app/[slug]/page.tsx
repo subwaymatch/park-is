@@ -144,6 +144,8 @@ function Section({ slug, block }: { slug: string; block: Block }) {
           {block.caption && <figcaption className="col-rest caption">{block.caption}</figcaption>}
         </figure>
       );
+    case "page":
+      return <Embed slug={slug} name={block.name} />;
     case "logo":
       return (
         <figure className="cols">

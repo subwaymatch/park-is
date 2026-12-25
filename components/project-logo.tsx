@@ -200,6 +200,21 @@ function DashhourLogo() {
 }
 
 /**
+ * Typegrid: two L shapes on a square of eleven units, four, three and four, close around an empty square of three.
+ * Then they part a little along the seam between them and close again.
+ */
+function TypegridLogo() {
+  return (
+    <LogoStage color="#10decd">
+      <svg viewBox="0 0 11 11" className="logo-mark" role="img" aria-label="The Typegrid logo">
+        <path className="typegrid-half typegrid-upper" fill="#10decd" d="M0 0h11v4H4v3H0z" />
+        <path className="typegrid-half typegrid-lower" fill="#ee4432" d="M11 4v7H0V7h7V4z" />
+      </svg>
+    </LogoStage>
+  );
+}
+
+/**
  * Park: each letter is one line, and draws itself on in a single stroke: a wide stroke along the letter's middle,
  * clipped to its outline. Now and then the lines are wiped away and drawn again. On a home card the letters ease
  * apart on hover.
@@ -242,6 +257,8 @@ export function ProjectLogo({ slug }: { slug: string }) {
       return <DataslopeLogo />;
     case "react-3d-mockups":
       return <React3dMockupsLogo />;
+    case "typegrid":
+      return <TypegridLogo />;
     case "park":
       return <ParkLogo />;
     default:
