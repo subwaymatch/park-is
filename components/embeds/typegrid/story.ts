@@ -1,9 +1,14 @@
 // The rack: eight magazine covers, four across and two down. Each is a few shapes that move slowly, under one
 // large initial for a title, in Archivo at its widest. In the order of the shelf, the initials spell Typegrid.
+// All of them are printed in one ink, red on a light paper: half of the covers are the paper, and half are the ink.
 
-import { canvas, DEEP_TEAL, INK, PALE_RED, RED, type Stage, TEAL } from "./stage";
+import { canvas, RED, type Stage } from "./stage";
 
 const LIGHT = "#ececec";
+/** The ink at half its strength. */
+const TINT = "#ed988f";
+/** The ink fading into the paper, in fifths. */
+const FADE = ["#ee6657", "#ed877c", "#eda9a2", "#eccac7", LIGHT];
 // Expanded is 125%.
 const face = (size: number) => `600 expanded ${size}px "Archivo Variable", Inter, sans-serif`;
 
@@ -21,29 +26,25 @@ const circle = (
   context.fill();
 };
 
-// A title, the colors of the paper and the ink of the title, and the picture. A cover is 1 wide and `tall` high.
+// A title, the color of the cover, and the picture. The title and the picture are in the other color, unless the
+// picture sets its own. A cover is 1 wide and `tall` high.
 type Cover = [
   title: string,
-  paper: string,
-  ink: string,
+  cover: typeof RED | typeof LIGHT,
   picture: (context: CanvasRenderingContext2D, tall: number, time: number) => void,
 ];
 const covers: Cover[] = [
   [
     "T",
     RED,
-    "#fff",
     (context, tall, time) => {
-      context.fillStyle = INK;
       circle(context, 0.62, tall * 0.68 + 0.07 * Math.sin(time * 0.5), 0.46);
     },
   ],
   [
     "Y",
     LIGHT,
-    INK,
     (context, tall, time) => {
-      context.fillStyle = RED;
       for (let n = 0; n < 7; n++) {
         const wide = 0.07 * (0.5 + 0.42 * Math.sin(time * 0.6 - n * 0.55));
         context.fillRect(n / 7 + (1 / 7 - wide * 1.6) / 2, tall * 0.42, wide * 1.6, tall);
@@ -52,31 +53,26 @@ const covers: Cover[] = [
   ],
   [
     "P",
-    INK,
-    "#fff",
+    RED,
     (context, tall, time) => {
       const turn = time * 0.12;
-      context.fillStyle = TEAL;
       circle(context, 0.5, tall * 0.64, 0.36, turn, turn + Math.PI);
     },
   ],
   [
     "E",
-    TEAL,
-    INK,
+    LIGHT,
     (context, tall, time) => {
       for (let n = 0; n < 5; n++) {
-        context.fillStyle = n % 2 ? TEAL : DEEP_TEAL;
+        context.fillStyle = n % 2 ? LIGHT : RED;
         circle(context, 1, tall, 0.86 - n * 0.17 + 0.035 * Math.sin(time * 0.6 - n * 0.7));
       }
     },
   ],
   [
     "G",
-    PALE_RED,
-    RED,
+    LIGHT,
     (context, tall, time) => {
-      context.fillStyle = RED;
       for (let n = 0; n < 12; n++) {
         const [across, down] = [n % 4, Math.floor(n / 4)];
         const radius = 0.066 + 0.036 * Math.sin(time * 0.8 - across * 0.7 - down * 0.5);
@@ -86,10 +82,8 @@ const covers: Cover[] = [
   ],
   [
     "R",
-    DEEP_TEAL,
-    TEAL,
+    RED,
     (context, tall, time) => {
-      context.fillStyle = TEAL;
       for (let n = 0; n < 3; n++) {
         const y = tall * 0.6 + n * 0.3 + 0.05 * Math.sin(time * 0.5 - n * 0.8);
         context.beginPath();
@@ -104,27 +98,23 @@ const covers: Cover[] = [
   [
     "I",
     LIGHT,
-    INK,
     (context, tall, time) => {
       const y = tall * 0.56 + 0.1 * Math.sin(time * 0.45);
-      context.fillStyle = INK;
       context.fillRect(0.5, 0, 0.25, y);
-      context.fillStyle = RED;
+      context.fillStyle = TINT;
       context.fillRect(0.5, y, 0.25, 0.25);
     },
   ],
   [
     "D",
     RED,
-    "#fff",
     (context, tall, time) => {
-      context.fillStyle = "#fff";
-      for (let n = 0; n < 5; n++) {
+      // Each step runs on underneath the higher ones after it, so that no line shows between them.
+      FADE.forEach((color, n) => {
         const high = tall * (0.14 + n * 0.1) + 0.04 * Math.sin(time * 0.6 - n * 0.6);
-        context.globalAlpha = 0.2 + n * 0.2;
-        context.fillRect(n / 5, tall - high, 1 / 5, high);
-      }
-      context.globalAlpha = 1;
+        context.fillStyle = color;
+        context.fillRect(n / 5, tall - high, 1, tall);
+      });
     },
   ],
 ];
@@ -144,16 +134,21 @@ export function story(stage: Stage) {
         const gutter = parseFloat(getComputedStyle(context.canvas).columnGap) || 0;
         const wide = (width - gutter * 3) / 4;
         const tall = (height - gutter) / 2 / wide;
-        covers.forEach(([title, paper, ink, picture], n) => {
-          const [x, y] = [(n % 4) * (wide + gutter), Math.floor(n / 4) * (height + gutter) * 0.5];
+        // Covers begin and end on whole pixels. Between two, their edges would mix the ink with the paper.
+        const scale = context.getTransform().a;
+        const whole = (length: number) => Math.round(length * scale) / scale;
+        covers.forEach(([title, cover, picture], n) => {
+          const ink = cover === RED ? LIGHT : RED;
+          const [x, y] = [whole((n % 4) * (wide + gutter)), whole(Math.floor(n / 4) * (height + gutter) * 0.5)];
           context.save();
+          context.beginPath();
+          context.rect(x, y, whole(x + wide) - x, whole(y + tall * wide) - y);
+          context.clip();
+          context.fillStyle = cover;
+          context.fill();
           context.translate(x, y);
           context.scale(wide, wide);
-          context.beginPath();
-          context.rect(0, 0, 1, tall);
-          context.clip();
-          context.fillStyle = paper;
-          context.fillRect(0, 0, 1, tall);
+          context.fillStyle = ink;
           picture(context, tall, time + n * 1.7);
           context.restore();
           context.fillStyle = ink;
