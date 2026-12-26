@@ -12,7 +12,7 @@
     </div>
   </section>
 
-  <!-- Tally: twelve columns, the four default numbers (40, 12, 40, 60) and thirteen days, counted and not written -->
+  <!-- Tally: twelve columns, the four default numbers (40, 12, 40, 60) and twelve columns again, counted and not written -->
   <section id="tally" class="tg-row intro">
     <div class="tally tally--columns col-6 tablet-6">
       <svg data-art class="tally__art" viewBox="0 0 348 204" aria-hidden="true">
@@ -49,26 +49,22 @@
         less.js, and four numbers drew every column on the page.
       </p>
     </div>
-    <div class="tally tally--days col-6 tablet-6">
+    <div class="tally tally--count col-6 tablet-6">
       <svg data-art class="tally__art" viewBox="0 0 348 204" aria-hidden="true">
         <circle style="--i: 0" cx="30" cy="30" r="30" />
         <circle style="--i: 1" cx="102" cy="30" r="30" />
         <circle style="--i: 2" cx="174" cy="30" r="30" />
         <circle style="--i: 3" cx="246" cy="30" r="30" />
-        <circle style="--i: 4" cx="318" cy="30" r="30" />
-        <circle style="--i: 5" cx="30" cy="102" r="30" />
-        <circle style="--i: 6" cx="102" cy="102" r="30" />
-        <circle style="--i: 7" cx="174" cy="102" r="30" />
-        <circle style="--i: 8" cx="246" cy="102" r="30" />
-        <circle style="--i: 9" cx="318" cy="102" r="30" />
-        <circle style="--i: 10" cx="30" cy="174" r="30" />
-        <circle style="--i: 11" cx="102" cy="174" r="30" />
-        <circle style="--i: 12" cx="174" cy="174" r="30" />
+        <circle style="--i: 4" cx="30" cy="102" r="30" />
+        <circle style="--i: 5" cx="102" cy="102" r="30" />
+        <circle style="--i: 6" cx="174" cy="102" r="30" />
+        <circle style="--i: 7" cx="246" cy="102" r="30" />
+        <circle style="--i: 8" cx="30" cy="174" r="30" />
+        <circle style="--i: 9" cx="102" cy="174" r="30" />
+        <circle style="--i: 10" cx="174" cy="174" r="30" />
+        <circle style="--i: 11" cx="246" cy="174" r="30" />
       </svg>
-      <p>
-        On September 13 that year it was featured on
-        <a href="https://www.behance.net/gallery/9386529/Typegrid" target="_blank" rel="noopener">Best of Behance</a>.
-      </p>
+      <p>Twelve columns make a page. Each block takes as many as it needs, from one to all twelve.</p>
     </div>
   </section>
 
@@ -304,7 +300,6 @@
           I made Typegrid, a tiny CSS library. It began as plain CSS, and I converted it to LESS to make it more
           flexible.
         </p>
-        <p>In September it was featured on Behance, and it gained traction from there.</p>
       </div>
       <figure class="col-8 tablet-8">
         <div data-art class="splits" aria-hidden="true">
@@ -865,19 +860,19 @@
     </div>
   </section>
 
-  <!-- Calendar -->
+  <!-- Calendar: this month, with today marked. The script fills in the dates, by the reader's own clock. -->
   <section id="calendar" class="plate">
     <div class="tg-row plate__text">
       <div class="col-6 tablet-8">
         <p class="message">We all live on a grid of seven columns.</p>
-        <p>Typegrid was featured on Friday the 13th, September 2013.</p>
+        <p id="today">Today has a square on it too.</p>
       </div>
     </div>
     <div class="tg-row" aria-hidden="true">
       <div class="art"><div class="calendar" data-art>
-        <b>9</b>
+        <b></b>
         <p><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></p>
-        <div data-repeat="30"></div>
+        <div></div>
       </div></div>
     </div>
   </section>

@@ -12,20 +12,22 @@
   /* Calendar -------------------------------------------------------------------------- */
   .calendar {
     --row: calc(64 * var(--u));
+    /* How many weeks the month's number is tall. The script sets it, and --first, the column of the first day. */
+    --weeks: 5;
     display: grid;
     grid-template-columns: repeat(12, minmax(0, 1fr));
     gap: calc(48 * var(--u)) var(--tg-gutter);
     font-weight: 600;
   }
 
-  /* The month stands as tall as its own six weeks. */
+  /* The month stands as tall as its own weeks: days of 44 with 64 between them. Two digits only have room for four. */
   .calendar b {
     grid-area: 2 / 1 / auto / 6;
-    font-size: calc(704 * var(--u));
+    font-size: calc((44 * var(--weeks) + 64 * (var(--weeks) - 1) / 0.7275) * var(--u));
     font-weight: 600;
     line-height: var(--capitals);
     letter-spacing: -0.05em;
-    text-indent: -0.05em;
+    text-indent: var(--indent, -0.05em);
   }
 
   .calendar p,
@@ -58,9 +60,8 @@
     letter-spacing: -0.03em;
   }
 
-  /* The first was a Sunday. */
   .calendar i:first-child {
-    grid-column: 7;
+    grid-column: var(--first);
   }
 
   .calendar i::after {
@@ -81,11 +82,11 @@
     scale: 0;
   }
 
-  .calendar i:nth-child(13) {
+  .calendar .is-today {
     color: var(--paper);
   }
 
-  .calendar i:nth-child(13)::before {
+  .calendar .is-today::before {
     background: var(--red);
     scale: 1;
   }
@@ -218,8 +219,8 @@
       animation: tg-day 9s ease-in-out calc(var(--n) * 0.17s) infinite;
     }
 
-    .calendar i:nth-child(13)::before {
-      animation: tg-thirteenth 4.5s ease-in-out infinite alternate;
+    .calendar .is-today::before {
+      animation: tg-today 4.5s ease-in-out infinite alternate;
     }
 
     .rag i {
@@ -410,7 +411,7 @@
   }
 }
 
-@keyframes tg-thirteenth {
+@keyframes tg-today {
   from {
     scale: 0.94;
   }
